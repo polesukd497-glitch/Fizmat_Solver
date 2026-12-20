@@ -9,6 +9,7 @@ def main(page: ft.Page):
     page.bgcolor = "#1e1e1e"
     page.padding = 6
     page.theme_mode = ft.ThemeMode.DARK
+    page.window.orientation = ft.PageOrientation.LANDSCAPE
 
     history = []
     current_page = 1
@@ -152,22 +153,22 @@ def main(page: ft.Page):
         show_dialog(title, ft.Row([left, right], spacing=10, width=420, height=230))
 
     def open_quad(_):
-        fa = ft.TextField(label="a", read_only=True, border_color="#0a84ff", text_size=13, height=40)
-        fb = ft.TextField(label="b", read_only=True, border_color="#444444", text_size=13, height=40)
-        fc = ft.TextField(label="c", read_only=True, border_color="#444444", text_size=13, height=40)
-        res_txt = ft.Text("Введи a, b, c", size=13, weight=ft.FontWeight.BOLD, color="#ff9500")
-        idx = [0]
+        fa = ft.TextField(label="a", read_only=True, border_color="#0a84ff", text_size=12, height=32, content_padding=4)
+fb = ft.TextField(label="b", read_only=True, border_color="#444444", text_size=12, height=32, content_padding=4)
+fc = ft.TextField(label="c", read_only=True, border_color="#444444", text_size=12, height=32, content_padding=4)
+res_txt = ft.Text("Введи a, b, c", size=12, weight=ft.FontWeight.BOLD, color="#ff9500")
+idx = [0]
 
-        def solve(_):
-            try:
-                res_txt.value = mymath.solve_quadratic(float(fa.value), float(fb.value), float(fc.value))
-            except Exception:
-                res_txt.value = "Ошибка! Проверь числа"
-            page.update()
+def solve(_):
+    try:
+        res_txt.value = mymath.solve_quadratic(float(fa.value), float(fb.value), float(fc.value))
+    except Exception:
+        res_txt.value = "Ошибка! Проверь числа"
+    page.update()
 
-        left = ft.Column([fa, fb, fc, res_txt], spacing=5, expand=True)
-        right = make_numpad([fa, fb, fc], idx, solve, "Решить", "#30d158", with_minus=True)
-        show_dialog("ax² + bx + c = 0", ft.Row([left, right], spacing=10, width=440, height=255))
+left = ft.Column([fa, fb, fc, res_txt], spacing=3, expand=True)
+right = make_numpad([fa, fb, fc], idx, solve, "Решить", "#30d158", with_minus=True)
+show_dialog("ax² + bx + c = 0", ft.Row([left, right], spacing=8, width=460, height=185))
 
     def open_tri_wizard(_):
         box = ft.Column(spacing=8, width=420, height=240)
