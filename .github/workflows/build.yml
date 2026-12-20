@@ -19,14 +19,13 @@ jobs:
         with:
           flutter-version: "3.24.0"
           channel: "stable"
-      - name: Install Linux deps & Build APK
-        env:
-          ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
+      - name: Build APK
         run: |
           sudo apt-get update
           sudo apt-get install -y libgtk-3-dev clang cmake ninja-build pkg-config
+          mkdir -p /tmp/android-studio
+          flutter config --android-sdk $ANDROID_HOME --android-studio-dir /tmp/android-studio
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-          flutter config --android-sdk $ANDROID_HOME
           pip install flet==0.24.1
           echo "flet==0.24.1" > requirements.txt
           flet build apk --project "FizMat Solver" --no-android-splash
@@ -35,4 +34,3 @@ jobs:
         with:
           name: FizMat-Solver-APK
           path: build/apk/*.apk
-
