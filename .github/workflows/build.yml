@@ -15,13 +15,14 @@ jobs:
         with:
           distribution: "zulu"
           java-version: "17"
-      - uses: android-actions/setup-android@v3
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: "3.24.0"
           channel: "stable"
-      - name: Install Flet and build APK
+      - name: Configure Android SDK & Build APK
         run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          flutter config --android-sdk $ANDROID_HOME
           pip install flet==0.24.1
           echo "flet==0.24.1" > requirements.txt
           flet build apk --project "FizMat Solver"
