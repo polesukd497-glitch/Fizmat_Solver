@@ -17,18 +17,19 @@ jobs:
           java-version: "17"
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.24.0"
+          flutter-version: "3.24.5"
           channel: "stable"
       - name: Build APK
         run: |
           sudo apt-get update
           sudo apt-get install -y libgtk-3-dev clang cmake ninja-build pkg-config
           mkdir -p /tmp/android-studio
-          flutter config --android-sdk $ANDROID_HOME --android-studio-dir /tmp/android-studio
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-          pip install flet==0.24.1
-          echo "flet==0.24.1" > requirements.txt
-          flet build apk --project "FizMat Solver" --no-android-splash
+          ln -s "$JAVA_HOME" /tmp/android-studio/jbr
+          flutter config --android-sdk "$ANDROID_HOME" --android-studio-dir /tmp/android-studio
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          pip install flet==0.25.2
+          echo "flet==0.25.2" > requirements.txt
+          flet build apk --project "FizMat Solver" --no-android-splash --skip-flutter-doctor
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
